@@ -36,11 +36,34 @@
     [6.0, "live", 19], [6.1, "with intention.", 20],
   ];
   const video = document.getElementById("heroVideo");
-  const bg = document.querySelector(".hero__bg");
+  const heroEl = document.querySelector(".hero");
+  // HD file for wide screens, lighter SD file for phones
+  video.src = innerWidth > 820 ? video.dataset.hd : video.dataset.sd;
+
+  // The reel is portrait with small captions burned in at ~29–45% of its height.
+  // On wide screens, crop to the part *below* the captions; where they can't be
+  // avoided (phones, tablets), cover them with a frosted band instead.
+  const frameVideo = () => {
+    const W = heroEl.clientWidth, H = heroEl.clientHeight;
+    const vw = video.videoWidth || 1080, vhh = video.videoHeight || 1920;
+    const sc = Math.max(W / vw, H / vhh), vh = vhh * sc;
+    const maxTop = Math.max(0, vh - H);
+    const top = Math.min(0.46 * vh, maxTop);
+    video.style.objectPosition = `50% ${maxTop > 0 ? (top / maxTop) * 100 : 50}%`;
+    const y1 = 0.285 * vh - top, y2 = 0.455 * vh - top;
+    const visible = y2 > 0 && y1 < H;
+    kinetic.classList.toggle("is-band", visible);
+    kinetic.classList.toggle("is-free", !visible);
+    if (visible) { kinetic.style.top = `${y1}px`; kinetic.style.height = `${y2 - y1}px`; }
+    else { kinetic.style.top = ""; kinetic.style.height = ""; }
+  };
   const kinetic = document.getElementById("kinetic");
   const quote = document.getElementById("quote");
   const clipBar = document.getElementById("clipBar");
   const tc = document.getElementById("tc");
+  frameVideo();
+  video.addEventListener("loadedmetadata", frameVideo);
+  addEventListener("resize", frameVideo);
   // wrap quote words in spans (index 17 is the em dash, 20 covers "with intention.")
   const qWords = quote.textContent.trim().split(/\s+/);
   quote.innerHTML = qWords.map((w, i) => `<span data-i="${i}">${w}</span>`).join(" ");
@@ -61,7 +84,7 @@
     });
   };
   if (reduce) {
-    video.pause(); bg.pause();
+    video.pause();
     video.currentTime = 3.4;
     kinetic.innerHTML = '<span class="kinetic__word is-last">Live with intention</span>';
     qSpans.forEach((s) => s.classList.add("past"));
@@ -73,13 +96,12 @@
       showBeat(b);
       clipBar.style.transform = `scaleX(${Math.min(t / d, 1)})`;
       tc.textContent = `00:0${t.toFixed(1)}`;
-      if (bg && Math.abs(bg.currentTime - t) > 0.25) bg.currentTime = t; // keep the blurred copy in step
       requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
     // pause the videos when the hero is off-screen
     new IntersectionObserver(([e]) => {
-      [video, bg].forEach((v) => (e.isIntersecting ? v.play().catch(() => {}) : v.pause()));
+      e.isIntersecting ? video.play().catch(() => {}) : video.pause();
     }).observe(video);
   }
 

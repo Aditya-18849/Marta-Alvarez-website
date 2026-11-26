@@ -41,11 +41,18 @@
 
     <!-- ============ HERO ============ -->
     <section class="hero hero--video" id="top">
-      <!-- blurred copy of the reel fills the widescreen background -->
-      <video class="hero__bg" src="images/hero/reel-bg.mp4" muted autoplay loop playsinline preload="auto" aria-hidden="true"></video>
+      <!-- the reel fills the whole hero; JS picks HD/SD and frames the crop -->
+      <video class="hero__video" id="heroVideo" poster="images/hero/poster.jpg" muted autoplay loop playsinline preload="auto"
+             data-hd="images/hero/reel-1080.mp4" data-sd="images/hero/reel.mp4" aria-label="Marta riding: road cycling reel"></video>
       <div class="speed" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <div class="hero__shade" aria-hidden="true"></div>
+      <div class="kinetic" id="kinetic" aria-hidden="true"></div>
       <div class="hero__trail" id="trail" aria-hidden="true"></div>
+
+      <div class="hud mono" aria-hidden="true">
+        <div class="hud__bar"><span id="clipBar"></span></div>
+        <div class="hud__row"><span class="rec">● Live with intention</span><span id="tc">00:00.0</span></div>
+      </div>
 
       <div class="hero__grid">
         <div class="hero__inner">
@@ -72,14 +79,6 @@
             <a class="btn btn--ghost" href="https://www.instagram.com/reel/DadFFYZhD_1/" target="_blank" rel="noopener">Watch the reel ↗</a>
           </div>
         </div>
-
-        <figure class="clip" aria-label="Marta riding: road cycling reel">
-          <video class="clip__video" id="heroVideo" src="images/hero/reel.mp4" poster="images/hero/poster.jpg" muted autoplay loop playsinline preload="auto"></video>
-          <div class="clip__bars" aria-hidden="true"><span id="clipBar"></span></div>
-          <div class="clip__top mono" aria-hidden="true"><span class="rec">● Live with intention</span><span>@marta_cycling</span></div>
-          <div class="kinetic" id="kinetic" aria-hidden="true"></div>
-          <div class="clip__bottom mono" aria-hidden="true"><span id="tc">00:00.0</span><span>Inpeak · Senar</span></div>
-        </figure>
       </div>
 
       <!-- elevation profile -->
