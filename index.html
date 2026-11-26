@@ -40,52 +40,46 @@
   <main id="main">
 
     <!-- ============ HERO ============ -->
-    <section class="hero" id="top">
-      <canvas class="hero__topo" id="topo" aria-hidden="true"></canvas>
-
-      <!-- photo motion: three columns of Instagram shots scrolling in opposite directions -->
-      <div class="reel" id="reel" aria-hidden="true">
-        <div class="reel__tilt">
-          <div class="reel__col" style="--dur:38s">
-            <img src="images/ig/descent.jpg" alt="" /><img src="images/ig/gravel.jpg" alt="" /><img src="images/ig/night-ride.jpg" alt="" />
-            <img src="images/ig/descent.jpg" alt="" /><img src="images/ig/gravel.jpg" alt="" /><img src="images/ig/night-ride.jpg" alt="" />
-          </div>
-          <div class="reel__col reel__col--up" style="--dur:30s">
-            <img src="images/ig/ride-pov.jpg" alt="" /><img src="images/ig/portrait-bike.jpg" alt="" /><img src="images/ig/gravel.jpg" alt="" />
-            <img src="images/ig/ride-pov.jpg" alt="" /><img src="images/ig/portrait-bike.jpg" alt="" /><img src="images/ig/gravel.jpg" alt="" />
-          </div>
-          <div class="reel__col" style="--dur:44s">
-            <img src="images/ig/night-ride.jpg" alt="" /><img src="images/ig/descent.jpg" alt="" /><img src="images/ig/portrait-bike.jpg" alt="" />
-            <img src="images/ig/night-ride.jpg" alt="" /><img src="images/ig/descent.jpg" alt="" /><img src="images/ig/portrait-bike.jpg" alt="" />
-          </div>
-        </div>
-      </div>
+    <section class="hero hero--video" id="top">
+      <!-- blurred copy of the reel fills the widescreen background -->
+      <video class="hero__bg" src="images/hero/reel-bg.mp4" muted autoplay loop playsinline preload="auto" aria-hidden="true"></video>
       <div class="speed" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <div class="hero__shade" aria-hidden="true"></div>
       <div class="hero__trail" id="trail" aria-hidden="true"></div>
 
-      <div class="hero__inner">
-        <div class="hero__meta mono">
-          <span>@marta_cycling</span>
-          <span class="dot">●</span>
-          <span>Málaga, ES</span>
-          <span class="dot">●</span>
-          <span>CAFYD</span>
-        </div>
+      <div class="hero__grid">
+        <div class="hero__inner">
+          <div class="hero__meta mono">
+            <span>@marta_cycling</span>
+            <span class="dot">●</span>
+            <span>Málaga, ES</span>
+            <span class="dot">●</span>
+            <span>CAFYD</span>
+          </div>
 
-        <h1 class="hero__name" aria-label="Marta Álvarez">
-          <span class="line"><span class="word">Marta</span></span>
-          <span class="line"><span class="word">Álvarez</span></span>
-        </h1>
+          <h1 class="hero__name" aria-label="Marta Álvarez">
+            <span class="line"><span class="word">Marta</span></span>
+            <span class="line"><span class="word">Álvarez</span></span>
+          </h1>
 
-        <div class="hero__bottom">
           <p class="hero__role">Cycling Coach<span>/</span>Bikepacking &amp; Adventure Cyclist<span>/</span>Endurance Athlete</p>
-          <p class="hero__tag">Medicine, up to the fourth year. Then a degree in Sports Sciences. <br class="br-lg" />Then a road bike in 2017 — and the long way round ever since.</p>
+
+          <!-- words light up in sync with the reel -->
+          <blockquote class="hero__quote" id="quote">“You can’t add more days to your life, but you can add more life to your days — so live with intention.”</blockquote>
+
           <div class="hero__ctas">
             <a class="btn btn--accent" href="#contact">Train with Marta ↓</a>
-            <a class="btn btn--ghost" href="https://www.instagram.com/marta_cycling/" target="_blank" rel="noopener">Follow on Instagram ↗</a>
+            <a class="btn btn--ghost" href="https://www.instagram.com/reel/DadFFYZhD_1/" target="_blank" rel="noopener">Watch the reel ↗</a>
           </div>
         </div>
+
+        <figure class="clip" aria-label="Marta riding: road cycling reel">
+          <video class="clip__video" id="heroVideo" src="images/hero/reel.mp4" poster="images/hero/poster.jpg" muted autoplay loop playsinline preload="auto"></video>
+          <div class="clip__bars" aria-hidden="true"><span id="clipBar"></span></div>
+          <div class="clip__top mono" aria-hidden="true"><span class="rec">● Live with intention</span><span>@marta_cycling</span></div>
+          <div class="kinetic" id="kinetic" aria-hidden="true"></div>
+          <div class="clip__bottom mono" aria-hidden="true"><span id="tc">00:00.0</span><span>Inpeak · Senar</span></div>
+        </figure>
       </div>
 
       <!-- elevation profile -->

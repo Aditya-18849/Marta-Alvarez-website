@@ -27,66 +27,61 @@
   menuBtn.addEventListener("click", () => setDrawer(drawer.hidden));
   drawer.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setDrawer(false)));
 
-  /* ---------- Hero: animated topographic contour lines ---------- */
-  const canvas = document.getElementById("topo");
-  const ctx = canvas.getContext("2d");
-  let W, H, t = 0;
-  const resize = () => {
-    const dpr = Math.min(devicePixelRatio || 1, 2);
-    W = canvas.offsetWidth; H = canvas.offsetHeight;
-    canvas.width = W * dpr; canvas.height = H * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  };
-  const field = (x, y, t) =>
-    Math.sin(x * 0.0045 + t * 0.6) * Math.cos(y * 0.006 - t * 0.4) +
-    0.6 * Math.sin((x + y) * 0.003 + t * 0.3) +
-    0.4 * Math.cos(Math.hypot(x - W * 0.75, y - H * 0.3) * 0.008 - t * 0.5);
-
-  // marching squares on a coarse grid
-  const drawTopo = () => {
-    ctx.clearRect(0, 0, W, H);
-    const s = 14, cols = Math.ceil(W / s) + 1, rows = Math.ceil(H / s) + 1;
-    const g = new Float32Array(cols * rows);
-    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) g[j * cols + i] = field(i * s, j * s, t);
-    const levels = [-1.4, -1.0, -0.6, -0.2, 0.2, 0.6, 1.0, 1.4];
-    levels.forEach((lv, k) => {
-      ctx.beginPath();
-      ctx.strokeStyle = k === 5 ? "rgba(201,242,58,.55)" : "rgba(237,232,221,.16)";
-      ctx.lineWidth = k === 5 ? 1.2 : 1;
-      for (let j = 0; j < rows - 1; j++) {
-        for (let i = 0; i < cols - 1; i++) {
-          const a = g[j * cols + i], b = g[j * cols + i + 1], c = g[(j + 1) * cols + i + 1], d = g[(j + 1) * cols + i];
-          const idx = (a > lv) * 8 + (b > lv) * 4 + (c > lv) * 2 + (d > lv);
-          if (idx === 0 || idx === 15) continue;
-          const x = i * s, y = j * s;
-          const lerp = (p, q) => (lv - p) / (q - p);
-          const top = [x + s * lerp(a, b), y], right = [x + s, y + s * lerp(b, c)];
-          const bottom = [x + s * lerp(d, c), y + s], left = [x, y + s * lerp(a, d)];
-          const seg = (p, q) => { ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); };
-          switch (idx) {
-            case 1: case 14: seg(left, bottom); break;
-            case 2: case 13: seg(bottom, right); break;
-            case 3: case 12: seg(left, right); break;
-            case 4: case 11: seg(top, right); break;
-            case 5: seg(left, top); seg(bottom, right); break;
-            case 6: case 9: seg(top, bottom); break;
-            case 7: case 8: seg(left, top); break;
-            case 10: seg(left, bottom); seg(top, right); break;
-          }
-        }
-      }
-      ctx.stroke();
+  /* ---------- Hero: reel with word-by-word kinetic text (synced to the cuts) ---------- */
+  // start time (s) of each word, read frame-by-frame from the reel
+  const BEATS = [
+    [0.0, "You", 0], [0.3, "can’t", 1], [0.7, "add", 2], [0.9, "more", 3], [1.2, "days", 4], [1.4, "to", 5],
+    [1.7, "your", 6], [2.1, "life,", 7], [2.5, "but", 8], [2.9, "you", 9], [3.3, "can", 10], [3.7, "add", 11],
+    [4.1, "more", 12], [4.4, "life", 13], [4.8, "to", 14], [5.1, "your", 15], [5.4, "days", 16], [5.7, "so", 18],
+    [6.0, "live", 19], [6.1, "with intention.", 20],
+  ];
+  const video = document.getElementById("heroVideo");
+  const bg = document.querySelector(".hero__bg");
+  const kinetic = document.getElementById("kinetic");
+  const quote = document.getElementById("quote");
+  const clipBar = document.getElementById("clipBar");
+  const tc = document.getElementById("tc");
+  // wrap quote words in spans (index 17 is the em dash, 20 covers "with intention.")
+  const qWords = quote.textContent.trim().split(/\s+/);
+  quote.innerHTML = qWords.map((w, i) => `<span data-i="${i}">${w}</span>`).join(" ");
+  const qSpans = [...quote.querySelectorAll("span")];
+  let lastBeat = -1;
+  const showBeat = (b) => {
+    if (b === lastBeat) return;
+    lastBeat = b;
+    const [, word, qi] = BEATS[b];
+    const el = document.createElement("span");
+    el.className = "kinetic__word" + (b === BEATS.length - 1 ? " is-last" : "");
+    el.textContent = word.replace(/[,.]$/, "");
+    kinetic.replaceChildren(el);
+    qSpans.forEach((s, i) => {
+      const last = qi === 20 ? i >= 20 : i === qi;
+      s.classList.toggle("now", last);
+      s.classList.toggle("past", i < qi);
     });
   };
-  let heroVisible = true;
-  new IntersectionObserver(([e]) => (heroVisible = e.isIntersecting)).observe(canvas);
-  const loop = () => {
-    if (heroVisible) { t += 0.004; drawTopo(); }
-    requestAnimationFrame(loop);
-  };
-  resize();
-  addEventListener("resize", resize);
-  reduce ? drawTopo() : loop();
+  if (reduce) {
+    video.pause(); bg.pause();
+    video.currentTime = 3.4;
+    kinetic.innerHTML = '<span class="kinetic__word is-last">Live with intention</span>';
+    qSpans.forEach((s) => s.classList.add("past"));
+  } else {
+    const tick = () => {
+      const t = video.currentTime || 0, d = video.duration || 6.47;
+      let b = 0;
+      for (let i = 0; i < BEATS.length; i++) if (t >= BEATS[i][0]) b = i;
+      showBeat(b);
+      clipBar.style.transform = `scaleX(${Math.min(t / d, 1)})`;
+      tc.textContent = `00:0${t.toFixed(1)}`;
+      if (bg && Math.abs(bg.currentTime - t) > 0.25) bg.currentTime = t; // keep the blurred copy in step
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+    // pause the videos when the hero is off-screen
+    new IntersectionObserver(([e]) => {
+      [video, bg].forEach((v) => (e.isIntersecting ? v.play().catch(() => {}) : v.pause()));
+    }).observe(video);
+  }
 
   /* ---------- Hero: cursor stamp trail (inspired by "cursor image trail") ---------- */
   const trail = document.getElementById("trail");
@@ -265,8 +260,8 @@
     bike.style.left = p * 100 + "%";
     wrap.classList.toggle("on", y > 60);
     if (!reduce && y < innerHeight * 1.2) {
-      name.style.transform = `translateY(${y * 0.25}px)`;
-      tilt.style.setProperty("--py", `${y * -0.18}px`);
+      name.style.transform = `translateY(${y * 0.12}px)`;
+      if (tilt) tilt.style.setProperty("--py", `${y * -0.18}px`);
     }
     ticking = false;
   };
