@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Marta Álvarez — Cycling Coach, Bikepacker & Endurance Athlete</title>
+  <meta name="description" content="Marta Álvarez (@marta_cycling) — cycling coach, Sports Sciences graduate (CAFYD) and endurance athlete based in Málaga. Coaching for ultra-distance cycling, bikepacking, triathlon and strength." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="ride-progress" aria-hidden="true"><span class="ride-progress__bar" id="rideBar"></span><span class="ride-progress__bike" id="rideBike">🚴‍♀️</span></div>
+
+  <!-- ============ NAV (floating, hides on scroll down) ============ -->
+  <header class="nav" id="nav">
+    <a href="#top" class="nav__brand">Marta Álvarez</a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#disciplines">Disciplines</a>
+      <a href="#coaching">Coaching</a>
+      <a href="#palmares">Palmarès</a>
+      <a href="#media">Media</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="pill pill--accent nav__cta" href="https://www.instagram.com/marta_cycling/" target="_blank" rel="noopener">Instagram ↗</a>
+    <button class="nav__menu" id="menuBtn" aria-expanded="false" aria-controls="drawer">Menu</button>
+  </header>
+
+  <div class="drawer" id="drawer" hidden>
+    <a href="#disciplines">Disciplines</a>
+    <a href="#coaching">Coaching</a>
+    <a href="#palmares">Palmarès</a>
+    <a href="#media">Media</a>
+    <a href="#contact">Contact</a>
+    <a href="https://www.instagram.com/marta_cycling/" target="_blank" rel="noopener">Instagram ↗</a>
+  </div>
+
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="top">
+      <canvas class="hero__topo" id="topo" aria-hidden="true"></canvas>
+
+      <!-- photo motion: three columns of Instagram shots scrolling in opposite directions -->
+      <div class="reel" id="reel" aria-hidden="true">
+        <div class="reel__tilt">
+          <div class="reel__col" style="--dur:38s">
+            <img src="images/ig/descent.jpg" alt="" /><img src="images/ig/gravel.jpg" alt="" /><img src="images/ig/night-ride.jpg" alt="" />
+            <img src="images/ig/descent.jpg" alt="" /><img src="images/ig/gravel.jpg" alt="" /><img src="images/ig/night-ride.jpg" alt="" />
+          </div>
+          <div class="reel__col reel__col--up" style="--dur:30s">
+            <img src="images/ig/ride-pov.jpg" alt="" /><img src="images/ig/portrait-bike.jpg" alt="" /><img src="images/ig/gravel.jpg" alt="" />
+            <img src="images/ig/ride-pov.jpg" alt="" /><img src="images/ig/portrait-bike.jpg" alt="" /><img src="images/ig/gravel.jpg" alt="" />
+          </div>
+          <div class="reel__col" style="--dur:44s">
+            <img src="images/ig/night-ride.jpg" alt="" /><img src="images/ig/descent.jpg" alt="" /><img src="images/ig/portrait-bike.jpg" alt="" />
+            <img src="images/ig/night-ride.jpg" alt="" /><img src="images/ig/descent.jpg" alt="" /><img src="images/ig/portrait-bike.jpg" alt="" />
+          </div>
+        </div>
+      </div>
+      <div class="speed" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="hero__shade" aria-hidden="true"></div>
+      <div class="hero__trail" id="trail" aria-hidden="true"></div>
+
+      <div class="hero__inner">
+        <div class="hero__meta mono">
+          <span>@marta_cycling</span>
+          <span class="dot">●</span>
+          <span>Málaga, ES</span>
+          <span class="dot">●</span>
+          <span>CAFYD</span>
+        </div>
+
+        <h1 class="hero__name" aria-label="Marta Álvarez">
+          <span class="line"><span class="word">Marta</span></span>
+          <span class="line"><span class="word">Álvarez</span></span>
+        </h1>
+
+        <div class="hero__bottom">
+          <p class="hero__role">Cycling Coach<span>/</span>Bikepacking &amp; Adventure Cyclist<span>/</span>Endurance Athlete</p>
+          <p class="hero__tag">Medicine, up to the fourth year. Then a degree in Sports Sciences. <br class="br-lg" />Then a road bike in 2017 — and the long way round ever since.</p>
+          <div class="hero__ctas">
+            <a class="btn btn--accent" href="#contact">Train with Marta ↓</a>
+            <a class="btn btn--ghost" href="https://www.instagram.com/marta_cycling/" target="_blank" rel="noopener">Follow on Instagram ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- elevation profile -->
+      <div class="profile" aria-hidden="true">
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+          <path id="profilePath" d="M0 100 L60 96 L120 98 L180 84 L240 88 L300 70 L360 74 L420 52 L470 58 L520 30 L560 36 L600 18 L640 40 L700 62 L760 58 L820 76 L880 64 L940 44 L990 50 L1040 26 L1090 34 L1140 60 L1200 72 L1260 66 L1320 84 L1380 90 L1440 94 L1440 120 L0 120 Z" />
+          <path class="profile__line" id="profileLine" d="M0 100 L60 96 L120 98 L180 84 L240 88 L300 70 L360 74 L420 52 L470 58 L520 30 L560 36 L600 18 L640 40 L700 62 L760 58 L820 76 L880 64 L940 44 L990 50 L1040 26 L1090 34 L1140 60 L1200 72 L1260 66 L1320 84 L1380 90 L1440 94" />
+        </svg>
+        <span class="rider" id="rider"><span class="rider__ping"></span></span>
+        <div class="profile__labels mono"><span>KM <span id="km">0</span></span><span class="wheel-label"><svg class="wheel" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2v20M2 12h20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1"/></svg>Scroll to ride ↓</span><span>Finish</span></div>
+      </div>
+    </section>
+
+    <!-- ============ STATS ============ -->
+    <section class="stats" aria-label="At a glance">
+      <div class="stat"><span class="stat__label mono">Instagram</span><span class="stat__value"><span data-count="72.5" data-decimals="1">0</span>K</span><span class="stat__sub">followers</span></div>
+      <div class="stat"><span class="stat__label mono">Posts</span><span class="stat__value"><span data-count="788">0</span></span><span class="stat__sub">from the road</span></div>
+      <div class="stat"><span class="stat__label mono">Riding since</span><span class="stat__value"><span data-count="2017" data-plain="1">0</span></span><span class="stat__sub">first road bike</span></div>
+      <div class="stat"><span class="stat__label mono">Disciplines</span><span class="stat__value"><span data-count="6">0</span></span><span class="stat__sub">one engine</span></div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="about light" id="about">
+      <div class="about__split">
+        <div class="about__left">
+          <p class="eyebrow mono">01 — The story</p>
+          <h2 class="display reveal-text">From medicine<br />to the long road.</h2>
+        </div>
+        <div class="about__right">
+          <p class="eyebrow mono">In her own words, sort of</p>
+          <p class="lead">Marta Álvarez is a cycling coach, personal trainer and endurance athlete. She studied medicine up to the fourth year before switching to Sports Sciences — and has been building bodies for long days out ever since.</p>
+          <p>She came to road cycling in 2017 for the things it still gives her: freedom, a hard challenge, steady progress, new landscapes and the people you meet on the way. Before Málaga, that meant climbing passes in the Sierra de Madrid. Today it means bikepacking routes, ultra-distance racing, triathlon and coaching other athletes to do the same.</p>
+          <p>Her background is strength, health and fitness — years as a personal trainer in the gym — which is why her coaching never treats the bike as the only tool.</p>
+        </div>
+      </div>
+      <div class="about__gallery">
+        <figure class="photo photo--tall tilt"><img src="images/ig/portrait-bike.jpg" alt="Marta in cycling kit standing with her bike at golden hour" loading="lazy" /><figcaption class="mono">Golden hour</figcaption></figure>
+        <figure class="photo tilt"><img src="images/ig/gravel.jpg" alt="Marta wheeling a loaded gravel bike through a whitewashed courtyard" loading="lazy" /><figcaption class="mono">Gravel days</figcaption></figure>
+        <figure class="photo tilt"><img src="images/ig/ride-pov.jpg" alt="Marta riding a road bike, shot from the handlebars" loading="lazy" /><figcaption class="mono">On the drops</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Ultra-distance</span><i>✦</i><span>Bikepacking</span><i>✦</i><span>Triathlon</span><i>✦</i><span>Ultra-trail</span><i>✦</i><span>Strength</span><i>✦</i><span>Adventure</span><i>✦</i>
+        <span>Ultra-distance</span><i>✦</i><span>Bikepacking</span><i>✦</i><span>Triathlon</span><i>✦</i><span>Ultra-trail</span><i>✦</i><span>Strength</span><i>✦</i><span>Adventure</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- ============ DISCIPLINES (hover image list) ============ -->
+    <section class="disciplines" id="disciplines">
+      <div class="section-head">
+        <h2 class="display">Disciplines</h2>
+        <div>
+          <p>Six areas that feed one engine — and shape how she coaches.</p>
+          <p class="mono hint">Hover or tap a row to open it</p>
+        </div>
+      </div>
+
+      <ol class="rows" id="rows">
+        <li class="row">
+          <button class="row__head" aria-expanded="false"><span class="row__num mono">01</span><span class="row__title">Cycling Coaching</span><span class="row__tag mono">Performance</span><span class="row__icon" aria-hidden="true"></span></button>
+          <div class="row__body"><div class="row__inner"><figure class="photo photo--row"><img src="images/ig/portrait-bike.jpg" alt="Marta with her road bike" loading="lazy" /></figure><p>Individual plans for road and long-distance riders: structured training, event preparation and steady performance gains — built around the athlete's week, not the other way round.</p></div></div>
+        </li>
+        <li class="row">
+          <button class="row__head" aria-expanded="false"><span class="row__num mono">02</span><span class="row__title">Ultra-Distance</span><span class="row__tag mono">Endurance</span><span class="row__icon" aria-hidden="true"></span></button>
+          <div class="row__body"><div class="row__inner"><figure class="photo photo--row"><img src="images/ig/night-ride.jpg" alt="Marta riding at night with bike lights on" loading="lazy" /></figure><p>Preparing for races that last longer than a day: long-duration training, managing weekly load, rehearsing the long ride, and the mental side of keeping the pedals turning.</p></div></div>
+        </li>
+        <li class="row">
+          <button class="row__head" aria-expanded="false"><span class="row__num mono">03</span><span class="row__title">Bikepacking &amp; Adventure</span><span class="row__tag mono">Explore</span><span class="row__icon" aria-hidden="true"></span></button>
+          <div class="row__body"><div class="row__inner"><figure class="photo photo--row"><img src="images/ig/gravel.jpg" alt="Marta with a gravel bike" loading="lazy" /></figure><p>Multi-day trips, loaded bikes and routes chosen for the view. Long rides, cycling travel and outdoor exploration — the heart of her Instagram.</p></div></div>
+        </li>
+        <li class="row">
+          <button class="row__head" aria-expanded="false"><span class="row__num mono">04</span><span class="row__title">Triathlon</span><span class="row__tag mono">Multisport</span><span class="row__icon" aria-hidden="true"></span></button>
+          <div class="row__body"><div class="row__inner"><figure class="photo photo--row"><img src="images/ig/descent.jpg" alt="Marta descending fast on a road bike" loading="lazy" /></figure><p>Swim, bike and run conditioning for long-course racing — the discipline behind her Altriman and Triathlon of the Pyrenees wins.</p></div></div>
+        </li>
+        <li class="row">
+          <button class="row__head" aria-expanded="false"><span class="row__num mono">05</span><span class="row__title">Ultra-Trail Running</span><span class="row__tag mono">Mountains</span><span class="row__icon" aria-hidden="true"></span></button>
+          <div class="row__body"><div class="row__inner"><figure class="ph ph--row" data-label="Trail"><span class="ph__tag mono">add trail photo</span></figure><p>Where it started: long days on foot, running endurance and the strength work that keeps runners healthy over big distances.</p></div></div>
+        </li>
+        <li class="row">
+          <button class="row__head" aria-expanded="false"><span class="row__num mono">06</span><span class="row__title">Strength &amp; Conditioning</span><span class="row__tag mono">Foundation</span><span class="row__icon" aria-hidden="true"></span></button>
+          <div class="row__body"><div class="row__inner"><figure class="ph ph--row" data-label="Strength"><span class="ph__tag mono">add gym photo</span></figure><p>Strength training for cyclists and runners, specific conditioning and injury-aware programming. The part of training most endurance athletes skip — and shouldn't.</p></div></div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ============ COACHING ============ -->
+    <section class="coaching light" id="coaching">
+      <div class="section-head">
+        <h2 class="display reveal-text">More kilometres<br />isn't the plan.</h2>
+        <div>
+          <p class="eyebrow mono">02 — How she coaches</p>
+          <p>Structured preparation over blind volume. These principles run through her work — and through her conversation on <em>Viajes al Extrarradio</em> about training for a first ultra-distance race.</p>
+        </div>
+      </div>
+
+      <div class="cards">
+        <article class="card hover-card">
+          <span class="card__num mono">01</span>
+          <h3>Fit training into real life</h3>
+          <p>A weekly structure that works alongside a full-time job and limited free time — so the plan survives Monday.</p>
+        </article>
+        <article class="card hover-card">
+          <span class="card__num mono">02</span>
+          <h3>Not just kilometres</h3>
+          <p>More training doesn't automatically mean better performance. Volume is balanced against recovery, every week.</p>
+        </article>
+        <article class="card hover-card">
+          <span class="card__num mono">03</span>
+          <h3>Strength is training</h3>
+          <p>Gym work builds a body that can hold position for hours. It's part of the plan, not an optional extra.</p>
+        </article>
+        <article class="card hover-card">
+          <span class="card__num mono">04</span>
+          <h3>Listen to the body</h3>
+          <p>Rest, fatigue and injury awareness. Knowing your limits is how you build something sustainable.</p>
+        </article>
+      </div>
+
+      <div class="steps">
+        <p class="eyebrow mono">How it works</p>
+        <ol>
+          <li><span class="mono">Step 1</span><strong>Get in touch</strong><p>Tell Marta about your goal event, your background and your week.</p></li>
+          <li><span class="mono">Step 2</span><strong>Build the plan</strong><p>An individual training plan, structured around your life and your target.</p></li>
+          <li><span class="mono">Step 3</span><strong>Train &amp; adjust</strong><p>Remote, supervised coaching — train on your own, with professional guidance behind every block.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ PALMARÈS ============ -->
+    <section class="palmares" id="palmares">
+      <div class="section-head">
+        <h2 class="display">Palmarès</h2>
+        <div>
+          <p>Wins, podiums and finish lines across three disciplines.</p>
+          <p class="mono hint">Selected results</p>
+        </div>
+      </div>
+
+      <div class="results">
+        <article class="result result--gold tilt">
+          <span class="result__badge mono">Winner</span>
+          <h3>Altriman</h3>
+          <p class="mono">Triathlon</p>
+        </article>
+        <article class="result result--gold tilt">
+          <span class="result__badge mono">Winner</span>
+          <h3>Triathlon of the Pyrenees</h3>
+          <p class="mono">Triathlon</p>
+        </article>
+        <article class="result result--bronze tilt">
+          <span class="result__badge mono">Bronze</span>
+          <h3>Ironman Mallorca 140.6</h3>
+          <p class="mono">Triathlon</p>
+        </article>
+        <article class="result tilt">
+          <span class="result__badge mono">Finisher</span>
+          <h3>Titan Desert</h3>
+          <p class="mono">MTB stage race</p>
+        </article>
+        <article class="result tilt">
+          <span class="result__badge mono">Finisher</span>
+          <h3>Non Stop Madrid–Lisboa</h3>
+          <p class="mono">Ultra-distance</p>
+        </article>
+        <article class="result tilt">
+          <span class="result__badge mono">2023</span>
+          <h3>La Leyenda de Tartessos</h3>
+          <p class="mono">MTB stage race</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ MEDIA ============ -->
+    <section class="media light" id="media">
+      <div class="section-head">
+        <h2 class="display reveal-text">Listen &amp; read</h2>
+        <div>
+          <p class="eyebrow mono">03 — Media</p>
+          <p>Podcasts and interviews on ultra-distance training, starting out in cycling and staying on the bike for the joy of it.</p>
+        </div>
+      </div>
+
+      <a class="feature" href="https://www.ivoox.com/en/70-como-entrenar-para-tu-primera-carrera-de-audios-mp3_rf_183927392_1.html" target="_blank" rel="noopener">
+        <div class="feature__art" aria-hidden="true">
+          <div class="eq"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <span class="mono">EP #70 · ~60 MIN</span>
+        </div>
+        <div class="feature__text">
+          <span class="mono tag">Podcast · Viajes al Extrarradio · 17 Nov 2026</span>
+          <h3>Cómo entrenar para tu primera carrera de ultradistancia</h3>
+          <p>How to train for your first ultra-distance race: organising your week, preparing for long rides, strength work, injuries and recovery.</p>
+          <span class="link">Listen on iVoox ↗</span>
+        </div>
+      </a>
+
+      <ul class="list">
+        <li><a href="https://podcasts.apple.com/es/podcast/70-c%C3%B3mo-entrenar-para-tu-primera-carrera-de/id1610158063?i=1000802417367" target="_blank" rel="noopener"><span class="mono">2026 · Podcast</span><strong>Same episode on Apple Podcasts</strong><span class="arrow">↗</span></a></li>
+        <li><a href="https://www.youtube.com/watch?v=0Y_paxyj9L0" target="_blank" rel="noopener"><span class="mono">2024 · Buhobike</span><strong>La ciclista de las ultradistancias y las carreras por etapas</strong><span class="arrow">↗</span></a></li>
+        <li><a href="https://lepuncheur.com/2021/03/25/entrevista-con-marta-alvarez-quiero-disfrutar-siempre-sobre-la-bici/" target="_blank" rel="noopener"><span class="mono">2021 · Le Puncheur</span><strong>“Quiero disfrutar siempre sobre la bici”</strong><span class="arrow">↗</span></a></li>
+      </ul>
+    </section>
+
+    <!-- ============ FROM THE FEED ============ -->
+    <section class="feed" id="feed">
+      <div class="section-head">
+        <h2 class="display">From the feed</h2>
+        <div>
+          <p>788 posts of climbs, night rides and loaded bikes. A few recent ones.</p>
+          <p class="mono hint">@marta_cycling · 72.5K followers</p>
+        </div>
+      </div>
+      <div class="feed__strip">
+        <a class="feed__item" href="https://www.instagram.com/marta_cycling/reel/Df9Hsq6u-tZ/" target="_blank" rel="noopener"><img src="images/ig/descent.jpg" alt="Descending on the road bike" loading="lazy" /><span class="mono">Reel ↗</span></a>
+        <a class="feed__item" href="https://www.instagram.com/marta_cycling/reel/DfMTthshIwm/" target="_blank" rel="noopener"><img src="images/ig/machu-picchu-epic.jpg" alt="Marta announcing Machu Picchu Epic" loading="lazy" /><span class="mono">Reel ↗</span></a>
+        <a class="feed__item" href="https://www.instagram.com/marta_cycling/reel/Dfm8D6muyKs/" target="_blank" rel="noopener"><img src="images/ig/night-ride.jpg" alt="Night ride with lights" loading="lazy" /><span class="mono">Reel ↗</span></a>
+        <a class="feed__item" href="https://www.instagram.com/marta_cycling/reel/DfedNGkBoDf/" target="_blank" rel="noopener"><img src="images/ig/ride-pov.jpg" alt="Riding shot from the handlebars" loading="lazy" /><span class="mono">Reel ↗</span></a>
+        <a class="feed__item" href="https://www.instagram.com/marta_cycling/reel/DgE-E9kOEnm/" target="_blank" rel="noopener"><img src="images/ig/gravel.jpg" alt="Gravel bike in a courtyard" loading="lazy" /><span class="mono">Reel ↗</span></a>
+        <a class="feed__item" href="https://www.instagram.com/marta_cycling/reel/C1ebWiVMbTc/" target="_blank" rel="noopener"><img src="images/ig/portrait-bike.jpg" alt="Portrait with bike at sunset" loading="lazy" /><span class="mono">Reel ↗</span></a>
+      </div>
+      <div class="feed__cta"><a class="btn btn--accent magnetic" href="https://www.instagram.com/marta_cycling/" target="_blank" rel="noopener">Follow on Instagram ↗</a></div>
+    </section>
+
+    <!-- ============ PARTNERS ============ -->
+    <section class="partners" id="partners">
+      <div class="section-head">
+        <h2 class="display">Partners</h2>
+        <div>
+          <p>The brands riding along.</p>
+          <p class="mono hint">Collabs &amp; partnerships</p>
+        </div>
+      </div>
+      <div class="partner-grid">
+        <a class="partner spot" href="https://inpeak.pl/" target="_blank" rel="noopener">
+          <span class="mono">Power measurement</span><h3>Inpeak</h3><span class="partner__go mono">@inpeak.pl · Visit ↗</span>
+        </a>
+        <a class="partner spot" href="https://www.instagram.com/senar_wheels/" target="_blank" rel="noopener">
+          <span class="mono">Wheels</span><h3>Senar Wheels</h3><span class="partner__go mono">@senar_wheels · Visit ↗</span>
+        </a>
+        <a class="partner spot" href="https://www.bhfitness.com/" target="_blank" rel="noopener">
+          <span class="mono">Indoor cycling &amp; fitness</span><h3>BH Fitness</h3><span class="partner__go mono">@bh.fitness.official · Visit ↗</span>
+        </a>
+        <a class="partner spot" href="https://www.226ers.com/" target="_blank" rel="noopener">
+          <span class="mono">Endurance nutrition</span><h3>226ERS</h3><span class="partner__go mono">@226ers · Visit ↗</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="faq light" id="faq">
+      <div class="section-head">
+        <h2 class="display reveal-text">Questions</h2>
+        <div><p class="eyebrow mono">04 — Before you start</p><p>The things riders usually ask first.</p></div>
+      </div>
+      <div class="acc" id="acc">
+        <div class="acc__item">
+          <button class="acc__q" aria-expanded="false">Is coaching online or in person?<span class="acc__icon"></span></button>
+          <div class="acc__a"><div><p>Coaching is delivered online: an individual plan you follow on your own schedule, with professional supervision and adjustments along the way. It suits athletes who like to train independently but want structure behind them.</p></div></div>
+        </div>
+        <div class="acc__item">
+          <button class="acc__q" aria-expanded="false">I work full-time. Can I still prepare for an ultra?<span class="acc__icon"></span></button>
+          <div class="acc__a"><div><p>Yes — organising training around a job and limited free time is exactly what the plan is built for. The goal is quality and consistency, not chasing kilometres.</p></div></div>
+        </div>
+        <div class="acc__item">
+          <button class="acc__q" aria-expanded="false">Do I need to do strength training?<span class="acc__icon"></span></button>
+          <div class="acc__a"><div><p>Strength work is part of how Marta coaches. It supports endurance performance and helps your body cope with long hours on the bike.</p></div></div>
+        </div>
+        <div class="acc__item">
+          <button class="acc__q" aria-expanded="false">Which events can you help me prepare for?<span class="acc__icon"></span></button>
+          <div class="acc__a"><div><p>Road and long-distance cycling, ultra-distance races, bikepacking adventures, triathlon and trail running. Get in touch with your target event and we'll talk.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section class="contact" id="contact">
+      <p class="eyebrow mono">05 — Get in touch</p>
+      <h2 class="contact__big"><span class="reveal-text">Let's ride</span><br />somewhere far.</h2>
+      <p class="contact__sub">Coaching enquiries, collabs and partnerships.</p>
+      <div class="hero__ctas">
+        <a class="btn btn--accent magnetic" href="https://ig.me/m/marta_cycling" target="_blank" rel="noopener">Message on Instagram ↗</a>
+        <a class="btn btn--ghost magnetic" href="https://martacyclingtraining.com/" target="_blank" rel="noopener">Coaching website ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer__grid">
+      <div>
+        <p class="footer__name">Marta Álvarez</p>
+        <p class="muted">Cycling coach, bikepacker and endurance athlete. Málaga, Spain.</p>
+      </div>
+      <div>
+        <p class="mono muted">Site</p>
+        <a href="#disciplines">Disciplines</a><a href="#coaching">Coaching</a><a href="#palmares">Palmarès</a><a href="#media">Media</a>
+      </div>
+      <div>
+        <p class="mono muted">Elsewhere</p>
+        <a href="https://www.instagram.com/marta_cycling/" target="_blank" rel="noopener">Instagram ↗</a>
+        <a href="https://martacyclingtraining.com/" target="_blank" rel="noopener">Marta Cycling Training ↗</a>
+      </div>
+    </div>
+    <div class="footer__bottom mono">
+      <span>© <span id="year"></span> Marta Álvarez</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
